@@ -47,10 +47,12 @@ class ProductService
         try {
             $productDetails = $provider->getProductDetails($productToEnrich->external_id);
         } catch (\Throwable $e) {
+            $productToEnrich->skipSearchIndexing(); // Skip indexing because we use explicit indexing
             $productToEnrich->update([
                 'enrichment_failed_at' => now(),
                 'enrichment_error' => $e->getMessage(),
             ]);
+            $productToEnrich->skipSearchIndexing(false);
 
             $this->createAppLogAction->execute(
                 level: AppLogLevelEnum::ERROR,
@@ -184,10 +186,12 @@ class ProductService
                 );
             });
         } catch (\Throwable $e) {
+            $productToEnrich->skipSearchIndexing(); // Skip indexing because we use explicit indexing
             $productToEnrich->update([
                 'enrichment_failed_at' => now(),
                 'enrichment_error' => $e->getMessage(),
             ]);
+            $productToEnrich->skipSearchIndexing(false);
 
             $this->createAppLogAction->execute(
                 level: AppLogLevelEnum::ERROR,
