@@ -1,4 +1,4 @@
-FROM dunglas/frankenphp as base
+FROM dunglas/frankenphp:1.14.0-php8.5 AS base
 
 # Install native libvips
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -14,7 +14,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Install PHP extensions
 RUN install-php-extensions \
     pdo_pgsql \
-    redis-6.3.0 \
+    redis \
     pcntl \
     bcmath \
     zip \
