@@ -73,7 +73,7 @@ class ProductEnrichmentTest extends TestCase
         // Mock search indexing
         $productSearchIndexer = Mockery::mock(ProductSearchIndexer::class);
         $productSearchIndexer->shouldNotReceive('indexProduct');
-        
+
         // Register dependencies
         $this->app->instance(DropshippingManager::class, $manager);
         $this->app->instance(CreateAppLogAction::class, $createAppLogAction);
@@ -91,7 +91,7 @@ class ProductEnrichmentTest extends TestCase
         $this->assertNotNull($product->enrichment_failed_at);
         $this->assertSame($errorMessage, $product->enrichment_error);
     }
-    
+
     public function test_enrichment_fails_when_mapping_throws_exception()
     {
         $errorMessage = 'Product mapping failed';
@@ -157,7 +157,7 @@ class ProductEnrichmentTest extends TestCase
         $this->assertNotNull($product->enrichment_failed_at);
         $this->assertSame($errorMessage, $product->enrichment_error);
     }
-    
+
     public function test_enrichment_updates_product_successfully()
     {
         $product = Product::factory()->create([
@@ -243,7 +243,7 @@ class ProductEnrichmentTest extends TestCase
 
         // Assert
         $product->refresh();
-        
+
         $this->assertNull(
             $product->enrichment_failed_at,
             $product->enrichment_error ?? 'Unknown enrichment error'
@@ -271,7 +271,7 @@ class ProductEnrichmentTest extends TestCase
             $product->ai_status
         );
     }
-    
+
     public function test_enrichment_syncs_materials(): void
     {
         $product = Product::factory()->create();
@@ -279,7 +279,7 @@ class ProductEnrichmentTest extends TestCase
         $existingMaterial = Material::factory()->create([
             'name' => 'Cotton',
         ]);
-        
+
         // Mock provider
         $provider = Mockery::mock(DropshippingProviderInterface::class);
 
@@ -325,7 +325,7 @@ class ProductEnrichmentTest extends TestCase
         // Register dependencies
         $this->app->instance(DropshippingManager::class, $manager);
         $this->app->instance(CjProductMapper::class, $mapperMock);
-        
+
         $this->assertSame(
             ['Cotton', 'Polyester'],
             $mappedDetails['material']
@@ -351,7 +351,7 @@ class ProductEnrichmentTest extends TestCase
             $materials
         );
     }
-    
+
     public function test_enrichment_syncs_images(): void
     {
         $product = Product::factory()->create();
@@ -441,7 +441,7 @@ class ProductEnrichmentTest extends TestCase
 
         $service->enrichProduct($product);
     }
-    
+
     public function test_enrichment_syncs_variants(): void
     {
         $product = Product::factory()->create();
@@ -568,7 +568,7 @@ class ProductEnrichmentTest extends TestCase
 
         $this->assertDatabaseCount('product_variants', 2);
     }
-    
+
     public function test_enrichment_queues_ai_when_product_name_changes(): void
     {
         $product = Product::factory()->create([
@@ -645,7 +645,7 @@ class ProductEnrichmentTest extends TestCase
         $service->enrichProduct($product);
 
         $product->refresh();
-        
+
         $this->assertSame('Updated product name', $product->name_raw);
 
         $this->assertSame(
@@ -653,7 +653,7 @@ class ProductEnrichmentTest extends TestCase
             $product->ai_status
         );
     }
-    
+
     public function test_enrichment_indexes_product_after_success(): void
     {
         $product = Product::factory()->create([
