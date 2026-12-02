@@ -69,7 +69,7 @@ class ProductService
             DB::transaction(function () use ($productToEnrich, $mappedDetails) {
                 $now = now();
                 $shouldQueue = $this->productNeedsAiEnrichment(
-                    $productToEnrich->ai_status?->value,
+                    $productToEnrich->ai_status,
                     $productToEnrich->name_raw,
                     $mappedDetails['name_raw'],
                 );
