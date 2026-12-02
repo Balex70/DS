@@ -14,7 +14,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Install PHP extensions
 RUN install-php-extensions \
     pdo_pgsql \
-    redis \
+    redis-6.3.0 \
     pcntl \
     bcmath \
     zip \
