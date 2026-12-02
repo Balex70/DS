@@ -33,6 +33,9 @@ jobs:
           command_timeout: 30m
           # passphrase: ${{ secrets.SERVER_SSH_PASSPHRASE }}
           # set -e -> exit immediately if a command exits with a non-zero status
+          # periodically run these commands
+          # docker image prune -a --force
+          # docker builder prune -af
           script: |
             set -e
             cd /root/ds
@@ -50,6 +53,4 @@ jobs:
             docker rmi bachynskyialex/ds-backend:$VERSION
             docker push bachynskyialex/ds-frontend:$VERSION
             docker rmi bachynskyialex/ds-frontend:$VERSION
-            docker image prune -a --force
-            docker builder prune -af
             make helm-prod-upgrade
