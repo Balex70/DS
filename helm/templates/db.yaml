@@ -20,6 +20,11 @@ spec:
         - name: db
           image: "{{ .Values.db.image.repository }}:{{ .Values.db.image.tag }}"
           imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              memory: 256Mi
+            limits:
+              memory: 512Mi
           ports:
             - containerPort: {{ .Values.db.port }}
           envFrom:

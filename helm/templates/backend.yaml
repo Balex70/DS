@@ -23,6 +23,11 @@ spec:
         - name: backend
           image: "{{ .Values.backend.image.repository }}:{{ .Values.backend.image.tag }}"
           imagePullPolicy: {{ .Values.backend.image.pullPolicy }}
+          resources:
+            requests:
+              memory: 256Mi
+            limits:
+              memory: 512Mi
           command: {{ toYaml .Values.backend.command | nindent 12 }}
           ports:
             - containerPort: {{ .Values.backend.port }}
