@@ -146,7 +146,7 @@ db-import-gz:
 #####                  #continuous integration              #####
 #################################################################
 ci-up-build:
-	$(DOCKER_COMPOSE_CI) up -d --build
+	$(DOCKER_COMPOSE_CI) up -d --build --pull always
 
 ci-up:
 	$(DOCKER_COMPOSE_CI) up -d
