@@ -20,7 +20,11 @@ spec:
         - name: redis
           image: "{{ .Values.redis.image.repository }}:{{ .Values.redis.image.tag }}"
           imagePullPolicy: {{ .Values.redis.image.pullPolicy }}
-
+          resources:
+            requests:
+              memory: 32Mi
+            limits:
+              memory: 64Mi
           ports:
             - containerPort: {{ .Values.redis.port }}
 
