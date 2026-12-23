@@ -23,6 +23,11 @@ spec:
         - name: queue
           image: "{{ .Values.queue.image.repository }}:{{ .Values.queue.image.tag }}"
           imagePullPolicy: {{ .Values.queue.image.pullPolicy }}
+          resources:
+            requests:
+              memory: 128Mi
+            limits:
+              memory: 256Mi
           workingDir: {{ .Values.queue.workingDir }}
           command:
             {{- toYaml .Values.queue.command | nindent 12 }}
