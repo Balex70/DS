@@ -88,7 +88,7 @@ opensearch:
       memory: 1Gi
       cpu: 250m
     limits:
-      memory: 2Gi
+      memory: 1536Mi
       cpu: "1"
 
 dbBackup:
