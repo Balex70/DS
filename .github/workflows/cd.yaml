@@ -47,7 +47,15 @@ jobs:
             VERSION="$(make -s helm-version)"
             export VERSION
             echo "Deploying version: $VERSION"
+            echo "Stopping OpenSearch temporarily"
+            bin/kctl scale deployment/ds-opensearch -n prod-ds --replicas=0
+            trap 'echo "Restoring OpenSearch"; bin/kctl scale deployment/ds-opensearch -n prod-ds --replicas=1' EXIT
+            bin/kctl rollout status deployment/ds-opensearch -n prod-ds --timeout=120s
             make kube-build
+            echo "Restoring OpenSearch"
+            bin/kctl scale deployment/ds-opensearch -n prod-ds --replicas=1
+            trap - EXIT
+            bin/kctl rollout status deployment/ds-opensearch -n prod-ds --timeout=180s
             echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
             docker push bachynskyialex/ds-backend:$VERSION
             docker rmi bachynskyialex/ds-backend:$VERSION
