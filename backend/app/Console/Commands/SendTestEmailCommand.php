@@ -31,7 +31,7 @@ class SendTestEmailCommand extends Command
 
             return self::SUCCESS;
         } catch (\Throwable $e) {
-            $this->error('Failed to send test email: '.$e->getMessage());
+            $this->error('Failed to send test email: ' . $e->getMessage());
 
             return self::FAILURE;
         }
